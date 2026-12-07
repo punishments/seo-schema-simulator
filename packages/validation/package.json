@@ -9,5 +9,11 @@
     "build": "tsc -p tsconfig.json",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "jsonld": "^8.3.3"
+  },
+  "devDependencies": {
+    "@types/jsonld": "^1.5.15"
   }
 }
