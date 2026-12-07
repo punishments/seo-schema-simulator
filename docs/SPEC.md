@@ -170,6 +170,8 @@ Each pass has its own check, so a learner sees what each addition changed in the
 - The learner can choose to add an enhancement or leave it. Both choices are assessed under C7 (prioritization) and C2 (modeling).
 - Enhancements are introduced progressively. Beginner scaffolding shows the Required and Eligibility-relevant tiers only; Practitioner and Specialist levels add Helpful suggestions and judgment prompts.
 
+**Revisiting and enhancing earns progress.** Going back to an existing object to add a valid, justified enhancement, or to improve one, earns XP and competency evidence (C2, C7). Safeguards: XP applies only when the change passes all validation layers and states its mechanism; repeated additions to the same object earn diminishing returns; Noise-tier additions earn nothing; and no XP is awarded for changes that only add properties without a stated purpose.
+
 **Iteration in gameplay.** A site can be revisited across days. Later incidents can offer an enhancement pass on an object that was previously only valid, and the learner can see the graph gain edges as they build. Corrections and enhancements both write to the world event log.
 
 ### 3.5 Randomization and reproducibility
@@ -289,7 +291,7 @@ Learners can inspect:
 
 ## 7. Gamification
 
-- **XP:** Earned for diagnoses, justified decisions, successful corrections, retrieval analysis, client communication, and correctly leaving no-change items alone. XP unlocks environments, clients, tools, and capabilities.
+- **XP:** Earned for diagnoses, justified decisions, successful corrections, retrieval analysis, client communication, and correctly leaving no-change items alone. Also earned for revisiting an existing object to add or improve a justified enhancement (section 3.4a), with the same safeguards. XP unlocks environments, clients, tools, and capabilities.
 - **Levels:** Derived from total XP. Levels unlock new tools and client types, not harder penalties.
 - **Competency mastery:** Separate from XP. Controls complexity and review frequency.
 - **Achievements:** Defined as data with explicit criteria. Examples: "Found the broken reference without a hint"; "Correctly left three valid objects alone in one day." Achievements never expire.
