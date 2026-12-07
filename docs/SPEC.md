@@ -138,6 +138,38 @@ Rules:
 - Evaluation is by **rubric**: required elements (what was wrong, what changes, what was not verified, what the client needs to do), prohibited claims (promises about rankings, rich results, or AI citations; overclaiming what schema does), and clarity checks (no unexplained jargon at the Beginner level).
 - The rubric is deterministic in the slice. Free-text evaluation by an LLM is deferred and, if added, will be optional and transparently labeled.
 
+### 3.4a Iterative building and optional enhancements
+
+Schema is built up over time, not written once. The learner starts with a minimal valid object and adds detail in deliberate passes, checking the result after each pass.
+
+**Build passes (per object or per site):**
+
+1. **Valid:** The JSON parses (Layer 1), the JSON-LD processes (Layer 2), and the required properties for the type are present (Layer 3).
+2. **Identified:** Stable `@id` values exist, and every reference resolves in the graph.
+3. **Connected:** Relationships to the entities around it are present (`publisher`, `author`, `isPartOf`, `about`, `mainEntity`, `areaServed`, and others).
+4. **Enriched:** Optional properties that add disambiguation or context (for example, `sameAs` links to official profiles, `identifier`, `address` detail, `knowsAbout`, `dateModified`).
+
+Each pass has its own check, so a learner sees what each addition changed in the data and in the graph.
+
+**Enhancement tiers.** Every property the app can suggest is classified as one of:
+
+| Tier | Meaning | Example | Scoring |
+|---|---|---|---|
+| Required | Schema.org or processing requires it for the type | `@type`, `name` on an `Organization` (where the rule set marks it so) | Missing = validation error |
+| Eligibility-relevant | A documented requirement for a specific Google feature, where the feature applies | Required fields for a specific Google result type | Missing = "not eligible for that feature"; verified source and date shown |
+| Helpful | Adds clarity or disambiguation with a stated mechanism; no guaranteed outcome | `sameAs` to an official profile, `identifier` for a registered license | Scored as a justified decision; never required |
+| Noise | Valid but adds nothing the page or entity needs, or duplicates a source of truth | Repeating the page title as `description` on every node; contradictory `sameAs` | Flagged in review as unnecessary, not as an error |
+
+**Rules for enhancements:**
+
+- A valid object with no enhancements is a correct outcome. The learner is never penalized for omitting an optional property.
+- An enhancement must state its mechanism in the app (what it helps a system disambiguate, and what it cannot guarantee).
+- Helpful properties must be backed by fictional reference data or a documented purpose. An enhancement that contradicts reference data is a factual-accuracy incident, not an enhancement.
+- The learner can choose to add an enhancement or leave it. Both choices are assessed under C7 (prioritization) and C2 (modeling).
+- Enhancements are introduced progressively. Beginner scaffolding shows the Required and Eligibility-relevant tiers only; Practitioner and Specialist levels add Helpful suggestions and judgment prompts.
+
+**Iteration in gameplay.** A site can be revisited across days. Later incidents can offer an enhancement pass on an object that was previously only valid, and the learner can see the graph gain edges as they build. Corrections and enhancements both write to the world event log.
+
 ### 3.5 Randomization and reproducibility
 
 - Each world has a **seed** chosen at creation. All generation uses a seeded PRNG (no `Math.random`).
@@ -381,7 +413,7 @@ Target: **WCAG 2.2 AA**.
 
 Delivers one complete experience connecting:
 
-1. **A lesson:** "Organization and WebPage `@id` relationships." The learner reads a short, practical explanation (Simple → Practical → Deep Dive).
+1. **A lesson:** "Organization and WebPage `@id` relationships." The learner reads a short, practical explanation (Simple → Practical → Deep Dive). The lesson also walks through the build passes in section 3.4a: start with a valid minimal object, add identity and connection, then consider one optional enhancement and see what it changes in the graph.
 2. **Practical remediation:** On a fictional clinic site, the `publisher` on the WebPage references an `@id` that does not exist. The learner fixes it in Technical mode, and the JSON syntax, JSON-LD processing, and graph checks re-run. A remediation test confirms the fix.
 3. **Live knowledge graph:** Constellation mode shows the broken edge before the fix and the resolved edge after.
 4. **A simulated retrieval outcome:** A query for the clinic's organization name runs through text retrieval and graph-aware retrieval over the same facts. Before the fix, the graph-aware path cannot traverse to the publisher. After the fix and the next simulated crawl, both paths return the evidence. The learner sees each pipeline stage and its tags.
