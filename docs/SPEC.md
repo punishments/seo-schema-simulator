@@ -1,7 +1,7 @@
 # Schema Ops: Product Requirements and Technical Specification
 
 Status: Approved (owner, 2026-12-07). Phase 3 in progress on branch claude/phase3-slice.
-Target repository: punishments/seo-schema-simulator (attach pending)
+Target repository: punishments/seo-schema-simulator (attached)
 
 ---
 
