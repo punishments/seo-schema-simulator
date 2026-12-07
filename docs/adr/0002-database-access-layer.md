@@ -1,6 +1,6 @@
 # ADR 0002: Database access layer
 
-Status: Proposed (pending owner review)
+Status: Accepted (owner approved 2026-12-07)
 
 ## Context
 Progress and world state are stored in PostgreSQL. The schema includes append-only event tables that must be reproducible.

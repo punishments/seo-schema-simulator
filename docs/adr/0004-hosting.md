@@ -1,6 +1,6 @@
 # ADR 0004: Hosting
 
-Status: Proposed (pending owner review)
+Status: Accepted (owner approved 2026-12-07)
 
 ## Context
 The frontend is static. The API is a small Node service. The database is managed PostgreSQL.

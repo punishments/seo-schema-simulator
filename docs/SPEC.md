@@ -1,6 +1,6 @@
 # Schema Ops: Product Requirements and Technical Specification
 
-Status: Draft for approval (Phase 2). No application code has been written.
+Status: Approved (owner, 2026-12-07). Phase 3 in progress on branch claude/phase3-slice.
 Target repository: punishments/seo-schema-simulator (attach pending)
 
 ---
@@ -476,3 +476,12 @@ Please confirm, or redirect, these before Phase 3 begins:
 1. The specification above, including the five-layer validation split and the Phase 3 slice definition.
 2. The stack in section 10 (TypeScript, React, Vite, Fastify, PostgreSQL, magic-link auth).
 3. That Phase 3 starts once the repository is attached and the four ADRs (D1–D4) are recorded.
+
+
+---
+
+## 16. Decisions recorded at approval
+
+- Specification approved, with the revisions in commits 06aeda7, b270933, and d447345.
+- ADRs 0001-0004 accepted.
+- Helpful enhancements award XP only. They do not count toward competency mastery (C2, C7) until playtesting supports it.

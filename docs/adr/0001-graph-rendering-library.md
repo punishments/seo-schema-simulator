@@ -1,6 +1,6 @@
 # ADR 0001: Graph rendering library
 
-Status: Proposed (pending owner review)
+Status: Accepted (owner approved 2026-12-07)
 
 ## Context
 The knowledge graph is rendered in Constellation mode. Rendering is presentation only; graph data comes from `packages/graph`.

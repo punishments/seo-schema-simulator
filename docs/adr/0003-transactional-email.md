@@ -1,6 +1,6 @@
 # ADR 0003: Transactional email for magic links
 
-Status: Proposed (pending owner review)
+Status: Accepted (owner approved 2026-12-07)
 
 ## Context
 Sign-in uses single-use email magic links.
