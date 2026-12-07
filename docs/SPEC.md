@@ -22,7 +22,7 @@ The learner works as an SEO and structured-data specialist at a fictional agency
 
 ### 1.2 Out of scope for the vertical slice
 
-- Live LLM calls (all conversational and retrieval-answer behavior is scripted or rule-based).
+- Live LLM calls. Conversational and retrieval-answer behavior is scripted or rule-based for the MVP. LLM-backed behavior is a planned post-MVP layer (see 3.6 and section 13, Phase 5+). Deterministic validation and retrieval are unaffected and stay deterministic.
 - Embeddings and hybrid retrieval.
 - Quilt mode.
 - Multi-client, multi-day incident chains.
@@ -127,6 +127,8 @@ Also: `Deferred` (learner chose to postpone), `Ignored` (learner judged no actio
 
 Rules:
 
+- Objects and incidents are not one-and-done. A closed incident can **resurface**: it reopens when its cause recurs (for example, a template is reverted by a plugin update), when upstream reference data changes (a superseded address), or when a dependent object is later changed. Resurfacing is logged as a new event that references the original incident.
+- Objects the learner built earlier can come back for review as the world advances, so schema is maintained, not just created.
 - Unresolved issues remain in the world and may compound. Example: a broken `@id` on a template causes a second incident on each page that uses it on the following day.
 - Corrections alter subsequent events. A fixed `@id` stops generating downstream incidents and changes retrieval results on the next crawl.
 - Surfacing is based on player capability and the learner's chosen level, not on the total count of problems.
@@ -134,9 +136,9 @@ Rules:
 ### 3.4 Client conversations
 
 - Triggered after or during an investigation (a client email or a call script).
-- **Slice implementation:** Scripted with branching. Each conversation has a fixed set of client questions and a set of acceptable explanation elements. The learner picks from or writes a short response.
+- **MVP implementation:** Scripted with branching. A **conversation interface** is defined from the start so an LLM-backed implementation can be added later without changing the assessment rubric. Each conversation has a fixed set of client questions and a set of acceptable explanation elements. The learner picks from or writes a short response.
 - Evaluation is by **rubric**: required elements (what was wrong, what changes, what was not verified, what the client needs to do), prohibited claims (promises about rankings, rich results, or AI citations; overclaiming what schema does), and clarity checks (no unexplained jargon at the Beginner level).
-- The rubric is deterministic in the slice. Free-text evaluation by an LLM is deferred and, if added, will be optional and transparently labeled.
+- The rubric is deterministic in the MVP. Free-text and LLM-based conversation and evaluation are planned post-MVP. They will be labeled as LLM-generated, run behind a server-side proxy, and scored against the same rubric so results stay comparable.
 
 ### 3.4a Iterative building and optional enhancements
 
@@ -177,6 +179,14 @@ Each pass has its own check, so a learner sees what each addition changed in the
 - World generation is pure: `(seed, day, prior world state, player actions) → (new objects, new incidents, new events)`.
 
 ---
+
+### 3.6 LLM integration roadmap
+
+- **MVP:** No live LLM calls. Client conversations, retrieval answers, and explanations are scripted or rule-based, and labeled as such in the interface.
+- **Post-MVP (priority):** LLM-backed client conversations and LLM-generated answers over the same retrieved evidence. These are the intended direction. The design goal is that an LLM replaces scripted text, not the checks.
+- **Always deterministic, regardless of LLM use:** JSON and JSON-LD validation, Schema.org snapshot checks, Google rule checks, graph resolution, BM25 and graph retrieval, and the support check. An LLM may explain a result, but it never decides whether a result is valid.
+- **Architecture seam (built in the MVP):** A `ConversationProvider` and an `AnswerProvider` interface, each with a scripted implementation now. Swapping in an LLM later means adding a provider, not changing the assessment or retrieval code.
+- **Requirements for the post-MVP LLM layer:** Server-side only (no keys in the browser); prompts and outputs logged for review; output labeled as LLM-generated; scored by the same rubric; a fixed set of evaluation cases to detect regressions when the model changes.
 
 ## 4. Knowledge graph
 
@@ -243,7 +253,7 @@ Each stage is inspectable and tagged:
 | Indexing | Which fields were indexed, and when (per simulated crawl) | Crawl timing is Rule-based simulation; index contents are Deterministic |
 | Retrieval | Ranked results for a query under each mode | Deterministic (computed scores) |
 | LLM context | The text chunks that would be passed to a model | Deterministic (selection); the model is not run |
-| Generated answer | A rule-based summary of the evidence | Rule-based simulation |
+| Generated answer | MVP: a rule-based summary of the evidence. Post-MVP: an LLM answer over the same evidence, labeled as such | Rule-based simulation (MVP); LLM output (post-MVP, labeled) |
 | Support check | Whether each claim in the answer maps to retrieved evidence | Deterministic |
 
 ### 6.2 Retrieval modes (controlled comparison)
@@ -435,7 +445,7 @@ Educational, technical, persistence, functionality, accessibility, and UX valida
 
 ### Phase 5+ — Expansion (after validation only)
 
-Order to be decided after Phase 4. Candidates: remaining Track 1–3 lessons; Track 4 implementation scenarios; Quilt mode; multi-day incident chains; investigations; optional LLM-assisted evaluation (behind a server proxy, labeled); hybrid retrieval.
+Order to be decided after Phase 4. Candidates: remaining Track 1–3 lessons; Track 4 implementation scenarios; Quilt mode; multi-day incident chains; investigations; LLM-backed client conversations and answer generation (behind a server proxy, labeled, scored against the same rubric; first post-MVP priority); hybrid retrieval.
 
 ---
 
